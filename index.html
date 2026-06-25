@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NeuroMovimento EF" />
+  <title>NeuroMovimento EF | Plexos Nervosos</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root{
+      --bg:#101827; --card:#17243a; --soft:#223654; --text:#f6fbff; --muted:#c9d7ee;
+      --accent:#7dd3fc; --accent2:#c084fc; --good:#86efac; --warn:#fde68a; --bad:#fca5a5;
+      --radius:24px; --shadow:0 18px 45px rgba(0,0,0,.30); --font:22px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at top left,#27466f 0,#101827 38%,#070b13 100%);color:var(--text);font-size:var(--font);line-height:1.45;min-height:100vh;overflow-x:hidden;padding-bottom:90px}
+    .bubbles span{position:fixed;border-radius:50%;background:rgba(125,211,252,.16);animation:float 12s infinite ease-in-out;z-index:-1}.bubbles span:nth-child(1){width:120px;height:120px;left:5%;top:14%}.bubbles span:nth-child(2){width:80px;height:80px;right:10%;top:22%;animation-delay:2s}.bubbles span:nth-child(3){width:150px;height:150px;right:18%;bottom:14%;animation-delay:4s}.bubbles span:nth-child(4){width:70px;height:70px;left:16%;bottom:10%;animation-delay:1s}@keyframes float{50%{transform:translateY(-28px) scale(1.08)}}
+    header{padding:28px 18px 12px}.hero{max-width:1100px;margin:auto;background:linear-gradient(135deg,rgba(125,211,252,.20),rgba(192,132,252,.18));border:1px solid rgba(255,255,255,.14);border-radius:32px;padding:28px;box-shadow:var(--shadow)}
+    .tag{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;font-size:18px;color:var(--muted)}
+    h1{font-size:clamp(34px,7vw,68px);line-height:1;margin:18px 0 12px} h2{font-size:clamp(28px,5vw,42px);margin:0 0 14px} h3{font-size:28px;margin:0 0 10px} p{margin:8px 0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;max-width:1100px;margin:18px auto;padding:0 18px}.card{grid-column:span 12;background:rgba(23,36,58,.92);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}@media(min-width:760px){.half{grid-column:span 6}.third{grid-column:span 4}.two{grid-column:span 8}}
+    .btn{border:0;border-radius:20px;padding:16px 20px;margin:6px 6px 6px 0;font-size:20px;font-weight:800;cursor:pointer;color:#07111f;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 22px rgba(0,0,0,.22);transition:.18s transform,.18s filter;touch-action:manipulation}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn:active{transform:scale(.97)}.btn.secondary{background:#e8f1ff}.btn.good{background:var(--good)}.btn.warn{background:var(--warn)}
+    .pill{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);padding:8px 12px;border-radius:999px;margin:4px;font-size:18px;color:var(--muted)}
+    .prompt{background:#07111f;border:1px dashed rgba(125,211,252,.6);border-radius:18px;padding:16px;white-space:pre-wrap;color:#eaf7ff;font-size:19px}.case{background:rgba(255,255,255,.08);border-left:7px solid var(--accent);border-radius:18px;padding:16px;margin:12px 0}.answer{display:none;margin-top:10px;color:var(--good);font-weight:800}.check{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.07);padding:13px;border-radius:16px;margin:9px 0}.check input{width:26px;height:26px;accent-color:#7dd3fc;flex:0 0 auto}.check label{cursor:pointer}.progress{height:18px;background:#07111f;border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,.14)}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--good),var(--accent));transition:.25s}.map{display:grid;gap:12px}.node{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px}.node strong{color:#fff}.mini{font-size:17px;color:var(--muted)}
+    textarea,input{width:100%;border:1px solid rgba(255,255,255,.18);background:#07111f;color:#fff;border-radius:16px;padding:14px;font-size:19px}.footerNav{position:fixed;bottom:0;left:0;right:0;background:rgba(7,11,19,.88);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.12);padding:10px;display:flex;gap:8px;overflow-x:auto;z-index:10}.footerNav a{color:#fff;text-decoration:none;white-space:nowrap;background:rgba(255,255,255,.10);border-radius:999px;padding:10px 14px;font-size:16px}.contrast{--bg:#000;--card:#000;--soft:#111;--text:#fff;--muted:#fff;--accent:#ffff00;--accent2:#00ffff;background:#000}.contrast .card,.contrast .hero{background:#000;border:2px solid #fff}.contrast .btn{background:#ffff00;color:#000}.robot{position:fixed;right:14px;bottom:78px;background:linear-gradient(135deg,#7dd3fc,#c084fc);color:#07111f;border-radius:24px;padding:12px 14px;box-shadow:var(--shadow);font-weight:900;font-size:18px;z-index:11;max-width:250px}.hidden{display:none!important}
+  </style>
+</head>
+<body>
+  <div class="bubbles"><span></span><span></span><span></span><span></span></div>
+  <header id="inicio"><section class="hero"><span class="tag">🧠 Anatomia Humana aplicada à Educação Física</span><h1>NeuroMovimento EF</h1><p>Missão final: transformar plexos nervosos em imagens, casos clínicos e um mapa mental interativo para apresentação.</p><button class="btn" onclick="go('missao')">Iniciar missão</button><button class="btn secondary" onclick="toggleContrast()">Alto contraste</button><button class="btn secondary" onclick="fontUp()">Aumentar fonte</button></section></header>
+  <main class="grid">
+    <section class="card" id="missao"><h2>🎯 Objetivo da aula</h2><p>Em grupos, vocês vão usar os prompts abaixo para gerar imagens e montar um site final com mapa mental sobre três plexos: braquial, lombar e sacral.</p><span class="pill">Plexo braquial</span><span class="pill">Plexo lombar</span><span class="pill">Plexo sacral</span><span class="pill">Casos clínicos</span><span class="pill">Mapa mental</span></section>
+
+    <section class="card half"><h2>✅ Checklist do grupo</h2><div class="progress"><div class="bar" id="bar"></div></div><p id="pct" class="mini">0% concluído</p><div id="checks"></div></section>
+    <section class="card half"><h2>👥 Divisão sugerida</h2><p><b>Grupo 1:</b> plexo braquial.</p><p><b>Grupo 2:</b> plexo lombar.</p><p><b>Grupo 3:</b> plexo sacral.</p><p><b>Grupo 4:</b> casos clínicos e mapa mental final.</p><p class="mini">Cada grupo apresenta: nervo, movimento, exercício relacionado e sinal clínico de lesão.</p></section>
+
+    <section class="card" id="prompts"><h2>✨ 5 prompts para gerar as imagens</h2><div id="promptList"></div></section>
+
+    <section class="card" id="casos"><h2>🏋️ Casos clínicos aplicados</h2><div id="cases"></div></section>
+
+    <section class="card" id="mapa"><h2>🧩 Mapa mental-base</h2><div class="map">
+      <div class="node"><strong>PLEXO BRAQUIAL</strong><br>Mediano: flexores do antebraço, mão e pinça.<br>Radial: extensores do cotovelo, punho e dedos.<br>Musculocutâneo: flexão do cotovelo e supinação.<br>Ulnar: músculos intrínsecos da mão e força de preensão.</div>
+      <div class="node"><strong>PLEXO LOMBAR</strong><br>Femoral: extensão do joelho, quadríceps, chute, agachamento e cadeira extensora.<br>Obturatório: adução da coxa, estabilidade medial e controle no agachamento.</div>
+      <div class="node"><strong>PLEXO SACRAL</strong><br>Ciático: principal nervo posterior do membro inferior.<br>Tibial: flexão plantar, panturrilha e impulso na corrida.<br>Fibular comum: dorsiflexão/eversão; lesão pode gerar pé caído.</div>
+    </div></section>
+
+    <section class="card two" id="site"><h2>🌐 Monte o site final do grupo</h2><p>Preencha os campos para organizar a apresentação. Depois copie e use no Google Sites ou GitHub.</p><input id="nomeSite" placeholder="Nome do site do grupo"/><br><br><textarea id="resumo" rows="5" placeholder="Resumo do grupo: qual plexo, nervos, exercícios, sinais clínicos e conclusão."></textarea><br><button class="btn good" onclick="gerarApresentacao()">Gerar roteiro de apresentação</button><button class="btn secondary" onclick="copiarTexto('saida')">Copiar roteiro</button><div id="saida" class="prompt" style="margin-top:14px">O roteiro aparecerá aqui.</div></section>
+    <section class="card third"><h2>📱 Como publicar</h2><p>1. Suba estes arquivos no GitHub.</p><p>2. Ative GitHub Pages.</p><p>3. Abra no iPhone/Android.</p><p>4. Use “Adicionar à tela inicial”.</p></section>
+  </main>
+  <div class="robot" id="robot">🤖 Dica: clique nos botões para copiar prompts e responder aos casos.</div>
+  <nav class="footerNav"><a href="#inicio">Início</a><a href="#missao">Missão</a><a href="#prompts">Prompts</a><a href="#casos">Casos</a><a href="#mapa">Mapa</a><a href="#site">Site final</a></nav>
+  <script>
+    const prompts = [
+`Crie uma imagem didática, colorida e anatômica mostrando os plexos braquial, lombar e sacral em um corpo humano em posição anatômica. Destaque os nervos: mediano, radial, musculocutâneo, ulnar, femoral, obturatório, ciático, tibial e fibular comum. Use linguagem visual clara para estudantes de Educação Física.`,
+`Crie uma imagem anatômica aplicada à Educação Física mostrando os nervos mediano, radial, musculocutâneo e ulnar durante exercícios de membro superior, como rosca bíceps, tríceps pulley, supino e flexão de punho. Relacione cada nervo com movimentos e possíveis sintomas de lesão.`,
+`Crie uma imagem didática mostrando o nervo femoral e o nervo obturatório durante exercícios como agachamento, cadeira extensora, avanço e adução de coxa. Mostre músculos relacionados, movimentos principais e sinais clínicos em caso de lesão.`,
+`Crie uma imagem anatômica mostrando o nervo ciático e sua divisão em nervo tibial e nervo fibular comum. Relacione com corrida, salto, panturrilha, dorsiflexão do pé, flexão plantar e possíveis alterações como pé caído, dor irradiada e fraqueza muscular.`,
+`Crie um mapa mental visual, organizado e colorido sobre plexos nervosos aplicados à Educação Física. Divida em plexo braquial, plexo lombar e plexo sacral. Inclua os nervos principais, músculos ou movimentos associados, exercícios de academia relacionados e possíveis sinais clínicos de lesão.`
+    ];
+    const checks = ['Escolher o plexo ou bloco de estudo','Gerar imagem geral dos plexos','Gerar imagem aplicada ao exercício','Responder pelo menos 2 casos clínicos','Montar mapa mental final','Criar site/apresentação do grupo','Apresentar em 2 minutos'];
+    const cases = [
+      ['Supino e queda de força','Dificuldade para estender o cotovelo após treino intenso de tríceps.','Radial'],
+      ['Rosca bíceps','Fraqueza na flexão do cotovelo e dificuldade na supinação.','Musculocutâneo'],
+      ['Agachamento','Dificuldade para estender o joelho.','Femoral'],
+      ['Adução de coxa','Fraqueza para aproximar as coxas.','Obturatório'],
+      ['Corrida e pé caído','Tropeça ao correr e não consegue fazer dorsiflexão do pé.','Fibular comum'],
+      ['Panturrilha fraca','Dificuldade para ficar na ponta dos pés.','Tibial']
+    ];
+    function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});} function copiarTexto(id){const t=document.getElementById(id).innerText||document.getElementById(id).value;navigator.clipboard.writeText(t);robot('Copiado! Agora cole na IA ou no seu site.');}
+    function robot(msg){const r=document.getElementById('robot');r.textContent='🤖 '+msg;setTimeout(()=>r.textContent='🤖 Dica: clique nos botões para copiar prompts e responder aos casos.',4500)}
+    function renderPrompts(){document.getElementById('promptList').innerHTML=prompts.map((p,i)=>`<div class="case"><h3>Prompt ${i+1}</h3><div class="prompt" id="p${i}">${p}</div><button class="btn" onclick="copiarTexto('p${i}')">Copiar prompt ${i+1}</button></div>`).join('')}
+    function renderChecks(){document.getElementById('checks').innerHTML=checks.map((c,i)=>`<div class="check"><input type="checkbox" id="c${i}" onchange="updateProgress()"><label for="c${i}">${c}</label></div>`).join('')}
+    function updateProgress(){let done=[...document.querySelectorAll('#checks input')].filter(x=>x.checked).length;let pct=Math.round(done/checks.length*100);document.getElementById('bar').style.width=pct+'%';document.getElementById('pct').textContent=pct+'% concluído';localStorage.setItem('neuro_checks',JSON.stringify([...document.querySelectorAll('#checks input')].map(x=>x.checked)))}
+    function loadChecks(){let s=JSON.parse(localStorage.getItem('neuro_checks')||'[]');s.forEach((v,i)=>{let el=document.getElementById('c'+i);if(el)el.checked=v});updateProgress()}
+    function renderCases(){document.getElementById('cases').innerHTML=cases.map((c,i)=>`<div class="case"><h3>${c[0]}</h3><p>${c[1]}</p><button class="btn warn" onclick="document.getElementById('a${i}').style.display='block'">Ver nervo provável</button><div class="answer" id="a${i}">Nervo provável: ${c[2]}</div></div>`).join('')}
+    function gerarApresentacao(){let nome=document.getElementById('nomeSite').value||'Site do grupo';let resumo=document.getElementById('resumo').value||'Resumo ainda não preenchido.';document.getElementById('saida').innerText=`${nome}\n\nRoteiro de apresentação:\n1. Nosso tema anatômico é o plexo/nervo escolhido.\n2. Identificamos os nervos principais e seus movimentos.\n3. Relacionamos com exercícios da Educação Física.\n4. Analisamos sinais clínicos de lesão.\n5. Criamos imagens por IA e organizamos tudo em mapa mental.\n\nResumo do grupo:\n${resumo}\n\nConclusão:\nA anatomia dos plexos nervosos ajuda o profissional de Educação Física a compreender movimento, força, lesão, prevenção e reabilitação.`}
+    function toggleContrast(){document.body.classList.toggle('contrast')} function fontUp(){let n=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--font'));document.documentElement.style.setProperty('--font',Math.min(n+2,30)+'px')}
+    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}))}
+    renderPrompts();renderChecks();renderCases();loadChecks();
+  </script>
+</body>
+</html>
